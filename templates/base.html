@@ -1,0 +1,24 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}BondRadar AI{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'css/knowledge.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'bonds:catalogue' %}"><span>BR</span> BondRadar AI</a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="{% url 'bonds:catalogue' %}">Discover</a>
+      <a href="{% url 'bonds:knowledge' %}">Bond knowledge</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>
+    Educational information only — not investment advice. Verify all terms against the linked official documents.
+  </footer>
+</body>
+</html>

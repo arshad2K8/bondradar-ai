@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Compare bonds — BondRadar AI{% endblock %}
+{% block content %}
+<section class="detail-header"><a class="back" href="{% url 'bonds:catalogue' %}">← Change selection</a><p class="eyebrow">Side-by-side</p><h1>Compare the<br><em>trade-offs.</em></h1></section>
+<section class="comparison">
+{% if bonds|length < 2 %}<div class="empty"><h2>Select at least two bonds</h2><p>Return to the catalogue and tick the bonds you want to compare.</p></div>{% else %}
+<div class="comparison-grid" style="--columns: {{ bonds|length }}">
+  {% for bond in bonds %}<article><span class="badge {% if bond.is_mock %}warning{% endif %}">{% if bond.is_mock %}Illustrative{% else %}Verified{% endif %}</span><p class="issuer">{{ bond.issuer.name }}</p><h2>{{ bond.name }}</h2></article>{% endfor %}
+  <h3>Coupon</h3>{% for bond in bonds %}<div class="compare-value">{{ bond.coupon_rate|floatformat:3 }}%</div>{% endfor %}
+  <h3>Yield at issue</h3>{% for bond in bonds %}<div class="compare-value">{{ bond.stated_yield|floatformat:3 }}%</div>{% endfor %}
+  <h3>Maturity</h3>{% for bond in bonds %}<div class="compare-value">{{ bond.maturity_date|date:"j M Y" }}</div>{% endfor %}
+  <h3>Seniority</h3>{% for bond in bonds %}<div class="compare-value">{{ bond.seniority }}</div>{% endfor %}
+  <h3>Callable</h3>{% for bond in bonds %}<div class="compare-value">{{ bond.callable|yesno:"Yes,No" }}</div>{% endfor %}
+  <h3>Risk summary</h3>{% for bond in bonds %}<div class="compare-value text">{{ bond.risk_explanation }}</div>{% endfor %}
+</div>{% endif %}
+</section>
+{% endblock %}
+

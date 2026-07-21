@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Fixed-income discovery</p>
+  <h1>See what’s new.<br><em>Understand what matters.</em></h1>
+  <p>Explore recent bond issues, decode their terms and compare their trade-offs—with every fact tied back to its source.</p>
+</section>
+
+<section class="catalogue">
+  <form class="filters" method="get">
+    <input name="q" value="{{ request.GET.q }}" placeholder="Search issuer, bond or ISIN" aria-label="Search">
+    <select name="sort" aria-label="Sort bonds">
+      <option value="newest" {% if request.GET.sort == "newest" or not request.GET.sort %}selected{% endif %}>Newest issue</option>
+      <option value="yield_desc" {% if request.GET.sort == "yield_desc" %}selected{% endif %}>Highest yield at issue</option>
+      <option value="coupon_desc" {% if request.GET.sort == "coupon_desc" %}selected{% endif %}>Highest coupon</option>
+      <option value="maturity_asc" {% if request.GET.sort == "maturity_asc" %}selected{% endif %}>Earliest maturity</option>
+      <option value="maturity_desc" {% if request.GET.sort == "maturity_desc" %}selected{% endif %}>Latest maturity</option>
+      <option value="price_asc" {% if request.GET.sort == "price_asc" %}selected{% endif %}>Lowest issue price</option>
+      <option value="size_desc" {% if request.GET.sort == "size_desc" %}selected{% endif %}>Largest issue size</option>
+    </select>
+    <select name="currency" aria-label="Currency"><option value="">All currencies</option>{% for value in currencies %}<option {% if request.GET.currency == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+    <select name="sector" aria-label="Sector"><option value="">All sectors</option>{% for value in sectors %}<option {% if request.GET.sector == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+    <input name="max_maturity" value="{{ request.GET.max_maturity }}" inputmode="numeric" placeholder="Matures by year">
+    <button>Apply filters</button>
+  </form>
+
+  <form action="{% url 'bonds:compare' %}" method="get">
+    <div class="section-heading"><div><p class="eyebrow">Recent issues</p><h2>{{ bonds|length }} opportunities</h2></div><button class="compare-button">Compare selected</button></div>
+    <div class="bond-grid">
+    {% for bond in bonds %}
+      <article class="bond-card">
+        <label class="select-bond"><input type="checkbox" name="bond" value="{{ bond.pk }}"> Compare</label>
+        {% if bond.is_mock %}<span class="badge warning">Illustrative data</span>{% else %}<span class="badge">Verified source</span>{% endif %}
+        <p class="issuer">{{ bond.issuer.name }}</p>
+        <h3><a href="{% url 'bonds:detail' bond.pk %}">{{ bond.name }}</a></h3>
+        <p class="risk-chip risk-{{ bond.risk_level }}">{{ bond.get_risk_level_display }}</p>
+        <dl class="metrics">
+          <div><dt>Coupon</dt><dd>{% if bond.coupon_rate %}{{ bond.coupon_rate|floatformat:3 }}%{% else %}—{% endif %}</dd></div>
+          <div><dt>Yield at issue</dt><dd>{% if bond.stated_yield %}{{ bond.stated_yield|floatformat:3 }}%{% else %}—{% endif %}</dd></div>
+          <div><dt>Maturity</dt><dd>{{ bond.maturity_date|date:"M Y"|default:"Perpetual" }}</dd></div>
+        </dl>
+        <div class="card-footer"><span>{{ bond.currency }} · {{ bond.seniority }}</span><a href="{% url 'bonds:detail' bond.pk %}">View analysis →</a></div>
+      </article>
+    {% empty %}<div class="empty"><h3>No matching bonds</h3><p>Try removing one or more filters.</p></div>{% endfor %}
+    </div>
+  </form>
+</section>
+{% endblock %}

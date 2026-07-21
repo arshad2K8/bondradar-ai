@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Bond knowledge — BondRadar AI{% endblock %}
+{% block content %}
+<section class="knowledge-hero">
+  <p class="eyebrow">Bond knowledge</p>
+  <h1>Fixed income,<br><em>without the fog.</em></h1>
+  <p>A practical introduction to bond terms, cash flows, risks and trading. Educational information only—not a recommendation to buy or sell.</p>
+</section>
+
+<section class="knowledge-layout">
+  <aside class="knowledge-index panel">
+    <p class="eyebrow">On this page</p>
+    <a href="#foundations">How a bond works</a>
+    <a href="#cashflows">Understanding cash flows</a>
+    <a href="#fields">What each field means</a>
+    <a href="#risks">Risks to consider</a>
+    <a href="#trading">How bond trading works</a>
+    <a href="#comparison">Comparing bonds</a>
+  </aside>
+
+  <div class="knowledge-content">
+    <section id="foundations" class="panel lesson">
+      <p class="eyebrow">The foundation</p>
+      <h2>How a bond works</h2>
+      <p class="large-copy">Buying a bond generally means lending money to an issuer. In return, the issuer promises specified interest payments and repayment of principal, subject to the bond’s terms and the issuer’s ability to pay.</p>
+      <div class="example-flow">
+        <div><strong>You invest</strong><span>Principal</span></div><b>→</b><div><strong>Issuer pays</strong><span>Interest over time</span></div><b>→</b><div><strong>At maturity</strong><span>Principal is due</span></div>
+      </div>
+      <p>Unlike a savings account, a bond can fall in value, may be difficult to sell and can lose some or all of its value if the issuer defaults.</p>
+    </section>
+
+    <section id="cashflows" class="panel lesson cashflow-lesson">
+      <p class="eyebrow">Money over time</p>
+      <h2>Understanding cash flows</h2>
+      <p>A bond’s expected cash flows are its scheduled interest payments plus repayment of principal. They are contractual obligations, not guarantees that payment will actually occur.</p>
+      <div class="formula"><span>Annual coupon cash flow</span><strong>Face value × coupon rate</strong></div>
+      <h3>Simple fixed-rate example</h3>
+      <p>Assume $1,000 face value, a 5% fixed coupon, semi-annual payments and five years to maturity:</p>
+      <div class="cashflow-timeline">
+        <div class="cashflow-start"><strong>Today</strong><span>You pay the market price</span></div>
+        <div><strong>Every 6 months</strong><span>$25 interest × 10 payments</span></div>
+        <div class="cashflow-end"><strong>At maturity</strong><span>Final $25 + $1,000 principal</span></div>
+      </div>
+      <p>The $50 annual coupon equals 5% of face value—not necessarily 5% of the price you paid. If you pay $950 or $1,050, your yield differs from the coupon.</p>
+      <div class="knowledge-note"><strong>Cash flows can change:</strong> floating coupons reset; callable bonds may repay early; inflation-linked bonds adjust; defaults or restructurings can delay or reduce payments.</div>
+    </section>
+
+    <section id="fields" class="lesson">
+      <p class="eyebrow">Reading a bond</p>
+      <h2>What each field means</h2>
+      <div class="term-grid">
+        <article><h3>Issuer</h3><p>The legal entity borrowing the money. A parent may guarantee the bond, but issuer and guarantor are not necessarily the same entity.</p></article>
+        <article><h3>Issue size</h3><p>The total principal amount offered for that series. A larger issue is not automatically safer or more liquid.</p></article>
+        <article><h3>Currency</h3><p>The currency used for principal and interest. If it differs from your home currency, exchange rates affect your result.</p></article>
+        <article><h3>Coupon</h3><p>The contractual interest rate applied to face value. A 5% coupon on $1,000 face value normally means $50 annual interest.</p></article>
+        <article><h3>Coupon type</h3><p><strong>Fixed</strong> stays constant. <strong>Floating</strong> resets from a reference rate plus a spread. Fixed-to-floating changes method.</p></article>
+        <article><h3>Issue price</h3><p>The initial price, normally per 100 of face value. A price of 99.50 means $995 for $1,000 face value before costs.</p></article>
+        <article><h3>Yield at issue</h3><p>An annualised return estimate based on price, cash flows and assumptions. It is not guaranteed and differs from coupon.</p></article>
+        <article><h3>Issue date</h3><p>When the bond is delivered and begins its legal life. This may differ from announcement, pricing and trade dates.</p></article>
+        <article><h3>Maturity date</h3><p>When principal is scheduled to be repaid. Longer maturities usually react more strongly to market-rate changes.</p></article>
+        <article><h3>Seniority</h3><p>Repayment priority if the issuer fails. Secured and senior creditors generally rank ahead of subordinated creditors.</p></article>
+        <article><h3>Callable</h3><p>The issuer may repay early under specified conditions, potentially forcing reinvestment when rates are lower.</p></article>
+        <article><h3>Minimum denomination</h3><p>The smallest face-value amount permitted for purchase or transfer, followed by allowed increments.</p></article>
+        <article><h3>Credit rating</h3><p>An agency’s opinion of credit risk at a point in time. It can change and is not a guarantee.</p></article>
+        <article><h3>Source confidence</h3><p>Confidence in an extracted field—not confidence that the investment will perform. Check the official source.</p></article>
+      </div>
+    </section>
+
+    <section id="risks" class="panel lesson risk-guide">
+      <p class="eyebrow">Risk checklist</p>
+      <h2>What could affect your outcome?</h2>
+      <dl class="risk-list">
+        <div><dt>Credit risk</dt><dd>The issuer or guarantor may pay late, restructure or fail to pay.</dd></div>
+        <div><dt>Interest-rate risk</dt><dd>Existing fixed-rate bonds generally lose market value when prevailing rates rise.</dd></div>
+        <div><dt>Liquidity risk</dt><dd>You may be unable to sell quickly or may have to accept a materially lower price.</dd></div>
+        <div><dt>Call risk</dt><dd>The issuer may redeem early, often when doing so is advantageous to the issuer.</dd></div>
+        <div><dt>Inflation risk</dt><dd>Inflation can reduce the purchasing power of fixed payments.</dd></div>
+        <div><dt>Currency risk</dt><dd>Exchange rates can move against investors whose home currency differs from the bond currency.</dd></div>
+        <div><dt>Structural risk</dt><dd>Subordination, guarantees, collateral and holding-company structures affect repayment priority.</dd></div>
+      </dl>
+    </section>
+
+    <section id="trading" class="panel lesson trading-lesson">
+      <p class="eyebrow">Accessing the market</p>
+      <h2>How bond trading usually works</h2>
+      <p>BondRadar is a discovery and education tool; it does not execute trades. Availability and investor eligibility depend on the bond, broker and jurisdiction.</p>
+      <ol class="trade-steps">
+        <li><span>1</span><div><h3>Use an authorised broker or platform</h3><p>Check whether it offers the specific bond and whether your account is eligible. Many new corporate issues are aimed at institutions or require large denominations.</p></div></li>
+        <li><span>2</span><div><h3>Identify the exact security</h3><p>Match issuer, currency, coupon, maturity and an identifier such as ISIN. Similar names may refer to legally different securities.</p></div></li>
+        <li><span>3</span><div><h3>Review the quote and total cost</h3><p>Ask whether the price is firm, its face-value quantity, accrued interest, commission or markup, currency cost and settlement date.</p></div></li>
+        <li><span>4</span><div><h3>Prefer price control where available</h3><p>A limit order specifies the worst acceptable price. A market order prioritises execution and can be risky in a thinly traded bond.</p></div></li>
+        <li><span>5</span><div><h3>Confirm and monitor</h3><p>Read the confirmation, record the yield and costs, and monitor issuer disclosures, calls, ratings and payment dates.</p></div></li>
+      </ol>
+      <div class="market-grid">
+        <article><h3>Primary market</h3><p>You buy as the bond is issued, normally through participating banks or brokers. Allocations may be restricted and the announced bond may not be available to retail investors.</p></article>
+        <article><h3>Secondary market</h3><p>You buy from or sell to another market participant after issuance. Prices change with rates, credit, supply, demand and liquidity.</p></article>
+      </div>
+      <h3>Clean price, accrued interest and settlement</h3>
+      <p>A quoted “clean” price may exclude interest accrued since the last coupon. The amount paid can therefore be approximately:</p>
+      <div class="formula"><span>Settlement amount</span><strong>Clean price + accrued interest + costs</strong></div>
+      <p>A recently reported trade is not necessarily a price available to you now. Request a current quote and compare more than one venue where practical.</p>
+    </section>
+
+    <section id="comparison" class="panel lesson">
+      <p class="eyebrow">Using comparisons</p>
+      <h2>Higher yield is not automatically better</h2>
+      <p>A higher yield may compensate for longer maturity, weaker credit quality, lower repayment priority, callability or reduced liquidity. Compare similar currencies and structures, then examine why yields differ.</p>
+      <div class="knowledge-note"><strong>Remember:</strong> BondRadar’s information does not establish that a bond is suitable, available or appropriately priced for you.</div>
+    </section>
+  </div>
+</section>
+{% endblock %}

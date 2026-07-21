@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ bond.name }} — BondRadar AI{% endblock %}
+{% block content %}
+<section class="detail-header">
+  <a class="back" href="{% url 'bonds:catalogue' %}">← All new issues</a>
+  <p class="eyebrow">{{ bond.issuer.sector }} · issued {{ bond.issue_date|date:"j M Y" }}</p>
+  <h1>{{ bond.issuer.name }}<br><em>{{ bond.name }}</em></h1>
+  {% if bond.is_mock %}<div class="notice">Illustrative demo record. These terms do not represent a real investment security.</div>{% endif %}
+</section>
+<section class="detail-layout">
+  <div>
+    <div class="panel"><p class="eyebrow">Plain-English overview</p><h2>What you’re looking at</h2><p class="large-copy">{{ bond.summary|default:"An explanation has not been generated yet." }}</p></div>
+    <div class="panel risk"><p class="eyebrow">Risk lens</p><h2>What could go wrong?</h2><p class="risk-chip risk-{{ bond.risk_level }}">{{ bond.get_risk_level_display }}</p><p>{{ bond.risk_explanation|default:"No reviewed risk explanation is available." }}</p>{% if bond.risk_rationale %}<p><strong>Why:</strong> {{ bond.risk_rationale }}</p>{% endif %}<small>Educational indicator—not an agency credit rating or prediction.</small></div>
+    <div class="panel"><p class="eyebrow">Evidence</p><h2>Trace every fact</h2>
+      {% for evidence in bond.evidence.all %}<div class="evidence"><div><strong>{{ evidence.field_name|title }}</strong><span>{{ evidence.value_text }}</span></div><p>{{ evidence.quote }}</p><small>{{ evidence.confidence }}% extraction confidence · <a href="{{ evidence.source.url }}" rel="noopener noreferrer">{{ evidence.source.provider }} ↗</a></small></div>{% empty %}<p>No field-level evidence has been attached.</p>{% endfor %}
+    </div>
+  </div>
+  <aside class="terms panel"><p class="eyebrow">Key terms</p><h2>At a glance</h2><dl>
+    <div><dt>Coupon</dt><dd>{{ bond.coupon_rate|floatformat:3 }}%</dd></div><div><dt>Yield at issue</dt><dd>{{ bond.stated_yield|floatformat:3 }}%</dd></div>
+    <div><dt>Issue price</dt><dd>{{ bond.issue_price|floatformat:3 }}</dd></div><div><dt>Currency</dt><dd>{{ bond.currency }}</dd></div>
+    <div><dt>Maturity</dt><dd>{{ bond.maturity_date|date:"j M Y"|default:"Perpetual" }}</dd></div><div><dt>Term</dt><dd>{{ bond.years_to_maturity|default:"—" }} years</dd></div>
+    <div><dt>Seniority</dt><dd>{{ bond.seniority|default:"—" }}</dd></div><div><dt>Callable</dt><dd>{{ bond.callable|yesno:"Yes,No" }}</dd></div>
+    <div><dt>Rating</dt><dd>{{ bond.rating|default:"Not supplied" }}</dd></div><div><dt>Minimum</dt><dd>{{ bond.currency }} {{ bond.minimum_denomination|floatformat:0 }}</dd></div>
+  </dl></aside>
+</section>
+{% endblock %}
